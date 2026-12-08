@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qarz daftari</title>
+<style>
+:root{--bg:#f3f4f8;--card:#fff;--tx:#14171f;--mut:#7a8190;--bd:#e7e9f0;--g:#12b76a;--r:#f04438;--ac1:#6366f1;--ac2:#8b5cf6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1015;--card:#181b23;--tx:#eef0f5;--mut:#98a0b0;--bd:#262a35}}
+:root[data-theme="dark"]{--bg:#0e1015;--card:#181b23;--tx:#eef0f5;--mut:#98a0b0;--bd:#262a35}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+main{max-width:520px;margin:0 auto;padding:16px}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+svg{display:block;flex:none}
+.sum{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#fff;border-radius:22px;padding:20px;box-shadow:0 12px 30px -12px rgba(99,102,241,.6)}
+.sum small{opacity:.8;font-size:13px}
+.sum .big{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:4px 0 14px}
+.chips{display:flex;gap:8px}
+.chip{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:9px 11px;font-size:12px}
+.chip b{display:block;font-size:15px;margin-top:2px}
+.mon{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
+.mon b{font-size:15px}
+.ib{width:36px;height:36px;border-radius:12px;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;color:var(--mut)}
+.ib.danger{color:var(--r)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;position:relative;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:52px;padding:9px 0;border-radius:16px;background:var(--card);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);font-size:12px}
+.day b{font-size:17px;color:var(--tx)}
+.day.td{border-color:var(--ac1)}
+.day.on{background:linear-gradient(160deg,var(--ac1),var(--ac2));border-color:transparent;color:#fff}
+.day.on b{color:#fff}
+.sec{font-size:13px;color:var(--mut);margin:16px 4px 8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px}
+.p{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.av{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.grow{flex:1;min-width:0}
+.nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;color:var(--mut)}
+.amt{font-weight:800;text-align:right}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.chev{color:var(--mut)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 8px;font-size:13px;font-weight:700;color:var(--mut)}
+.dh span:first-child{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:15px}
+.dh span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac1)}
+.dh.on span:first-child::before{box-shadow:0 0 0 4px rgba(99,102,241,.25)}
+.f{display:flex;gap:8px;margin-bottom:8px}
+input{flex:1;min-width:0;padding:13px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus{outline:2px solid var(--ac1);outline-offset:-1px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--ac1),var(--ac2))}
+.btn.g{background:var(--g)}.btn.r{background:var(--r)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.top h2{margin:0;font-size:20px}
+.h{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.h:last-child{border:0}
+.ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.ico.pos{background:rgba(18,183,106,.14)}.ico.neg{background:rgba(240,68,56,.14)}
+.empty{text-align:center;color:var(--mut);padding:22px 10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border-radius:14px;color:var(--mut);font-size:12px;font-weight:600}
+nav button.on{color:var(--ac1);background:rgba(99,102,241,.12)}
+.err{border-color:var(--r);color:var(--r);font-size:14px}
+.login{text-align:center;padding:60px 10px}
+.login h1{margin:16px 0 6px}
+.out{margin-top:18px;display:flex;justify-content:center}
+.ghost{display:flex;align-items:center;gap:8px;color:var(--mut);padding:10px 14px;font-size:14px}
+.sw{position:relative;border-radius:18px;overflow:hidden;margin-bottom:10px}
+.swa{position:absolute;inset:0;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:18px;font-weight:700;font-size:13px;line-height:1.15}
+.swc{position:relative;margin:0!important;transition:transform .25s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sw.armed .swc{transform:translateX(-150px)}
+.done .swc>button{opacity:.5}
+.done .av{filter:grayscale(1)}
+.done .swc::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;border-radius:2px;background:var(--mut);pointer-events:none}
+.pd{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.pd .ck{width:42px;height:42px;border-radius:14px;background:rgba(18,183,106,.15);color:var(--g);display:grid;place-items:center;flex:none}
+.pd .tx{flex:1;min-width:0;line-height:1.35}
+.hint{text-align:center;font-size:12px;color:var(--mut);margin:4px 0 0}
+#splash{--bg:#f5f6fa;--tx:#12141c;--mu:#7b8194;--bo:.35;position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);color:var(--tx);overflow:hidden;transition:opacity .7s ease,transform .8s cubic-bezier(.65,0,.2,1),filter .7s ease}
+@media (prefers-color-scheme:dark){#splash{--bg:#0a0b10;--tx:#f4f5f9;--mu:#8b92a6;--bo:.5}}
+#splash.hide{opacity:0;transform:translateY(-6%) scale(1.04);filter:blur(8px);pointer-events:none}
+.sp-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--bo);animation:drift 9s ease-in-out infinite alternate}
+.sp-blob.a{width:340px;height:340px;background:#6366f1;top:-100px;left:-120px}
+.sp-blob.b{width:300px;height:300px;background:#a855f7;bottom:-110px;right:-110px;animation-delay:-4s}
+@keyframes drift{to{transform:translate(50px,40px) scale(1.15)}}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center}
+.sp-logo{position:relative;overflow:hidden;width:92px;height:92px;border-radius:28px;background:linear-gradient(145deg,#6366f1,#8b5cf6);display:grid;place-items:center;box-shadow:0 18px 40px -10px rgba(99,102,241,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:pop 1s cubic-bezier(.2,1.2,.3,1) both,bob 3.2s ease-in-out 1s infinite}
+.sp-logo::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 45%)}
+.sp-logo::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 1.2s ease 1.1s forwards}
+.sp-logo svg{position:relative}
+.sp-logo svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.55);filter:blur(12px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes shine{to{left:130%}}
+.sp-t{margin-top:26px;font-size:32px;font-weight:700;letter-spacing:-1px;display:flex;gap:.28em}
+.sp-t span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(8px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.6s + var(--i)*.12s)}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.sp-s{margin-top:8px;font-size:14px;color:var(--mu);opacity:0;animation:fade .8s ease 1s forwards}
+@keyframes fade{to{opacity:1}}
+.sp-bar{margin-top:40px;width:120px;height:3px;border-radius:3px;background:rgba(127,127,150,.2);overflow:hidden;opacity:0;animation:fade .5s ease .8s forwards}
+.sp-bar i{display:block;height:100%;width:45%;border-radius:3px;background:linear-gradient(90deg,#6366f1,#a855f7);animation:slide 1.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="sp-blob a"></div><div class="sp-blob b"></div><div class="sp-in"><div class="sp-logo"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path pathLength="1" d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div><div class="sp-t"><span style="--i:0">Qarz</span><span style="--i:1">daftari</span></div><div class="sp-s">Qarz va xarajat nazorati</div><div class="sp-bar"><i></i></div></div></div>
+<script>setTimeout(function(){var s=document.getElementById("splash");if(!s)return;s.classList.add("hide");setTimeout(function(){s.remove()},900)},2800)</script>
+<main id="app"></main>
+<nav>
+<button id="t1" data-t="q"></button>
+<button id="t3" data-t="b"></button>
+<button id="t2" data-t="x"></button>
+</nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,getDoc,getDocs,arrayUnion} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const fbApp=initializeApp({
+  apiKey:"AIzaSyCcJ1jTtZYH3zOLl9kDPBpAh3eNhsSLMC0",
+  authDomain:"qarzxisobi.firebaseapp.com",
+  projectId:"qarzxisobi",
+  storageBucket:"qarzxisobi.firebasestorage.app",
+  messagingSenderId:"35587972182",
+  appId:"1:35587972182:web:9393363a24373c3e682ff7"
+});
+const auth=getAuth(fbApp),db=getFirestore(fbApp);
+
+let S={people:[],exp:[]},user=null,ready=false,err="",unsubs=[],gid=null,members=1,busy=false;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=ymd(new Date());
+const MON=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+const WD=["Ya","Du","Se","Ch","Pa","Ju","Sh"];
+const fd=s=>{const[a,b,c]=s.split("-").map(Number);return c+"."+b+"."+a};
+const num=n=>Math.abs(n).toLocaleString("de-DE");
+const money=n=>num(n)+" soʻm";
+const sg=n=>(n<0?"−":n>0?"+":"")+money(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bal=p=>(p.log||[]).reduce((a,l)=>a+l.amt,0);
+const isDone=p=>(p.log||[]).length>0&&bal(p)===0;
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const who=()=>((user&&(user.displayName||user.email))||"").split(" ")[0];
+const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+const msg=e=>{const c=e&&e.code||"";
+  if(c.includes("permission-denied"))return "Ruxsat yoʻq. Firestore Rules ni yangilang yoki kod notoʻgʻri.";
+  if(c.includes("not-found"))return "Bunday kodli daftar topilmadi.";
+  if(c==="auth/unauthorized-domain")return "Bu sayt Firebase → Authentication → Authorized domains ga qoʻshilmagan.";
+  if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return "";
+  return (c||"Xatolik")+(e&&e.message?": "+e.message:"")};
+const run=async f=>{try{await f()}catch(e){err=msg(e);render()}};
+const P=()=>["groups",gid,"people"], X=()=>["groups",gid,"expenses"];
+
+const I={
+plus:'<path d="M12 5v14M5 12h14"/>',
+up:'<path d="M7 7h10v10M7 17 17 7"/>',
+down:'<path d="M17 7 7 17M17 17H7V7"/>',
+cr:'<path d="m9 18 6-6-6-6"/>',cl:'<path d="m15 18-6-6 6-6"/>',
+wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+rec:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+tr:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+up2:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+inn:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+chk:'<path d="M20 6 9 17l-5-5"/>',
+cc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+document.getElementById("t1").innerHTML=ic("wallet",22)+"Qarz";
+document.getElementById("t2").innerHTML=ic("rec",22)+"Xarajat";
+document.getElementById("t3").innerHTML=ic("cc",22)+"Berildi";
+
+let tab="q",view=null,sel=TODAY,conf=false,armed=null,lastDrag=0,drag=null;
+const app=document.getElementById("app");
+
+function strip(){
+  const[y,m]=sel.split("-").map(Number);
+  const n=new Date(y,m,0).getDate();
+  let h=`<div class="mon"><button class="ib" data-a="mon" data-v="-1">${ic("cl")}</button><b>${MON[m-1]} ${y}</b><button class="ib" data-a="mon" data-v="1">${ic("cr")}</button></div><div class="days" id="days">`;
+  for(let d=1;d<=n;d++){const s=y+"-"+pad(m)+"-"+pad(d);
+    h+=`<button class="day${s===sel?" on":""}${s===TODAY?" td":""}" data-a="day" data-v="${s}"><span>${WD[new Date(y,m-1,d).getDay()]}</span><b>${d}</b></button>`}
+  return h+"</div>";
+}
+function loginView(){
+  return `<div class="login"><div class="av" style="margin:0 auto;width:64px;height:64px;border-radius:22px">${ic("wallet",30)}</div><h1>Qarz daftari</h1><p class="sub">Ma’lumotlar Google hisobingiz bilan bogʻlanadi va gusht hisobida ham koʻrinadi.</p><div class="f" style="margin-top:22px"><button class="btn" data-a="login">${ic("inn")}Google bilan kirish</button></div></div>`;
+}
+function setupView(){
+  return `<div class="login"><div class="av" style="margin:0 auto;width:64px;height:64px;border-radius:22px">${ic("wallet",30)}</div><h1>Umumiy daftar</h1><p class="sub">Yangi daftar yarating yoki hamkoringiz yuborgan havola (kod) bilan qoʻshiling. Daftar ikkalangizning telefoningizda bir xil boʻladi.</p><div class="f" style="margin-top:22px"><button class="btn" data-a="create">${ic("plus")}Yangi daftar yaratish</button></div><div class="sec" style="text-align:left">Kod bilan qoʻshilish</div><div class="card" style="text-align:left"><div class="f"><input id="jc" placeholder="Taklif kodi" autocomplete="off"></div><div class="f" style="margin:0"><button class="btn" data-a="join">${ic("inn")}Qoʻshilish</button></div></div></div>`;
+}
+function listView(){
+  let pos=0,neg=0;S.people.forEach(p=>{const b=bal(p);b>0?pos+=b:neg+=b});
+  let h=`<div class="sum"><small>Umumiy qarz</small><div class="big">${sg(pos+neg)}</div><div class="chips"><div class="chip">Sizga qarz<b>${money(pos)}</b></div><div class="chip">Siz qarzdorsiz<b>${money(neg)}</b></div></div></div>`;
+  h+=strip();
+  const G={};
+  S.people.forEach(p=>{const m={};(p.log||[]).forEach(l=>{m[l.d]=(m[l.d]||0)+l.amt});Object.keys(m).forEach(d=>{(G[d]=G[d]||[]).push([p,m[d]])});if(!(p.log||[]).length)(G[""]=G[""]||[]).push([p,0])});
+  const ds=Object.keys(G).sort().reverse();
+  if(!ds.length)h+=`<div class="empty">Hali qarz yoʻq. Pastdan qoʻshing.</div>`;
+  ds.forEach(d=>{
+    h+=`<div class="dh${d===sel?" on":""}"><span>${d?fd(d):"Summasiz"}</span><span>${G[d].length} ta</span></div>`;
+    G[d].forEach(([p,a])=>{const b=bal(p),dn=isDone(p);
+      h+=`<div class="sw${armed===p.id?" armed":""}${dn?" done":""}" data-pid="${esc(p.id)}"><div class="swa">${ic("tr",18)}<span>Butunlay<br>oʻchirish</span></div><div class="swc card"><button class="p" data-a="open" data-v="${esc(p.id)}"><div class="av">${esc(p.name.charAt(0).toUpperCase())}</div><div class="grow"><div class="nm">${esc(p.name)}</div><div class="sub">${dn?"Qarz yopildi":"Jami qarzi: "+sg(b)}</div></div><div class="amt ${a<0?"neg":"pos"}">${sg(a)}</div><span class="chev">${ic("cr",18)}</span></button></div></div>`})});
+  if(ds.length)h+=`<div class="hint">Butunlay oʻchirish uchun kartani chapga suring</div>`;
+  h+=`<div class="sec">Yangi qarzdor · ${fd(sel)}</div><div class="card"><div class="f"><input id="pn" placeholder="Ism" autocomplete="off"><input id="pa" data-money inputmode="numeric" placeholder="Summa"></div><div class="f" style="margin:0"><button class="btn" data-a="addp">${ic("up2")}Qoʻshish</button></div></div>`;
+  h+=`<div class="sec">Hamkor bilan ulashish</div><div class="card"><div class="sub" style="margin-bottom:10px">Daftarda ${members} aʼzo. Hamkoringiz havolani ochib Google bilan kirsa, qarz va xarajatlar ikkalangizda bir xil koʻrinadi.</div><div class="f" style="margin:0"><button class="btn" data-a="share">${ic("share")}Taklif havolasini yuborish</button></div><div class="sub" style="margin-top:10px;word-break:break-all">Kod: ${esc(gid)}</div></div>`;
+  h+=`<div class="out"><button class="ghost" data-a="out">${ic("out",16)}Chiqish (${esc(user.email||"")})</button></div>`;
+  return h;
+}
+function detailView(p){
+  const b=bal(p),log=p.log||[];
+  let h=`<div class="top"><button class="ib" data-a="back">${ic("cl")}</button><div class="av">${esc(p.name.charAt(0).toUpperCase())}</div><div class="grow"><h2>${esc(p.name)}</h2><div class="sub">${b<0?"Siz qarzdorsiz":"Sizga qarz"}</div></div><button class="ib danger" data-a="delp" title="Oʻchirish">${ic("tr",18)}</button></div>`;
+  const gv=log.reduce((a,l)=>l.amt>0?a+l.amt:a,0),tk=log.reduce((a,l)=>l.amt<0?a-l.amt:a,0);
+  h+=`<div class="sum"><small>${esc(p.name)} qarzi</small><div class="big">${sg(b)}</div><div class="chips"><div class="chip">Jami berilgan<b>${money(gv)}</b></div><div class="chip">Jami olingan<b>${money(tk)}</b></div></div></div>`;
+  h+=`<div class="sec">Qarz tarixi</div><div class="card">`;
+  if(!log.length)h+=`<div class="empty">Tarix boʻsh</div>`;
+  log.map((l,i)=>[l,i]).sort((a,b)=>b[0].d.localeCompare(a[0].d)||b[1]-a[1]).forEach(([l])=>{
+    const g=l.amt>0;
+    h+=`<div class="h"><div class="ico ${g?"pos":"neg"}">${ic(g?"up":"down",18)}</div><div class="grow"><div class="nm">${fd(l.d)}</div><div class="sub">${g?"Qarz berildi":"Qarz olindi"}${l.by?" · "+esc(l.by):""}</div></div><div class="amt ${g?"pos":"neg"}">${g?"+":"−"}${num(l.amt)}</div></div>`});
+  h+=`</div><div class="sec">Yangi yozuv · ${fd(sel)}</div><div class="card"><div class="f"><input id="da" data-money inputmode="numeric" placeholder="Summa"></div><div class="f" style="margin:0"><button class="btn r" data-a="take">${ic("down")}Qarz olish</button><button class="btn g" data-a="give">${ic("up")}Qarz berish</button></div></div>`;
+  return h;
+}
+function expView(){
+  let t=0,td=0;S.exp.forEach(x=>{t+=x.amt;if(x.d===sel)td+=x.amt});
+  let h=`<div class="sum"><small>${fd(sel)} kungi xarajat</small><div class="big">${money(td)}</div><div class="chips"><div class="chip">Jami xarajat<b>${money(t)}</b></div></div></div>`+strip();
+  h+=`<div class="sec">Yangi xarajat</div><div class="card"><div class="f"><input id="xn" placeholder="Nimaga? (izoh)"></div><div class="f"><input id="xa" data-money inputmode="numeric" placeholder="Summa"></div><div class="f" style="margin:0"><button class="btn" data-a="addx">${ic("plus")}Yozish</button></div></div><div class="sec">Tarix</div>`;
+  if(!S.exp.length)h+=`<div class="empty">Hali xarajat yoʻq.</div>`;
+  S.exp.map((x,i)=>[x,i]).sort((a,b)=>b[0].d.localeCompare(a[0].d)||b[1]-a[1]).forEach(([x])=>{
+    h+=`<div class="card"><div class="p"><div class="ico neg">${ic("down",18)}</div><div class="grow"><div class="nm">${esc(x.note||"Xarajat")}</div><div class="sub">${fd(x.d)}${x.by?" · "+esc(x.by):""}</div></div><div class="amt neg">−${num(x.amt)}</div><button class="ib danger" data-a="delx" data-v="${esc(x.id)}">${ic("tr",16)}</button></div></div>`});
+  return h;
+}
+function paidView(){
+  const L=S.people.filter(isDone).map(p=>{const log=p.log,gv=log.reduce((a,l)=>l.amt>0?a+l.amt:a,0),tk=log.reduce((a,l)=>l.amt<0?a-l.amt:a,0),last=log.reduce((m,l)=>l.d>m?l.d:m,"");return{p,gv,tk,last,mine:log[0].amt>0}});
+  const tot=L.reduce((a,x)=>a+(x.mine?x.gv:0),0);
+  let h=`<div class="sum"><small>Qarz berildi</small><div class="big">${money(tot)}</div><div class="chips"><div class="chip">Yopilgan qarzlar<b>${L.length} ta</b></div></div></div>`;
+  if(!L.length)return h+`<div class="empty">Hali toʻliq qaytarilgan qarz yoʻq.<br>Qarzdor butun qarzini bersa, shu yerda chiqadi.</div>`;
+  const G={};L.forEach(x=>{(G[x.last]=G[x.last]||[]).push(x)});
+  Object.keys(G).sort().reverse().forEach(d=>{
+    h+=`<div class="dh"><span>${fd(d)}</span><span>${G[d].length} ta</span></div>`;
+    G[d].forEach(x=>{const n=esc(x.p.name);
+      h+=`<div class="card"><button class="pd" data-a="open" data-v="${esc(x.p.id)}"><div class="ck">${ic("chk",20)}</div><div class="tx">${x.mine?`<b>${n}</b>. ${money(x.gv)} qarzini berdi.`:`Siz <b>${n}</b> ga ${money(x.tk)} qarzingizni qaytardingiz.`}</div></button></div>`})});
+  return h;
+}
+function render(){
+  conf=false;
+  document.querySelector("nav").style.display=user&&gid&&!busy?"flex":"none";
+  let h;
+  if(!ready||busy)h=`<div class="empty">Yuklanmoqda…</div>`;
+  else if(!user)h=loginView();
+  else if(!gid)h=setupView();
+  else{
+    const p=view&&S.people.find(x=>x.id===view);
+    if(view&&!p)view=null;
+    h=tab==="x"?expView():p?detailView(p):tab==="b"?paidView():listView();
+  }
+  app.innerHTML=(err?`<div class="card err">${esc(err)}</div>`:"")+h;
+  document.getElementById("t1").className=tab==="q"?"on":"";
+  document.getElementById("t2").className=tab==="x"?"on":"";
+  document.getElementById("t3").className=tab==="b"?"on":"";
+  const c=document.getElementById("days"),o=c&&c.querySelector(".on");
+  if(o)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.clientWidth/2;
+}
+const val=id=>Number((document.getElementById(id).value||"").replace(/\D/g,""));
+async function login(){
+  err="";
+  try{await signInWithPopup(auth,new GoogleAuthProvider())}
+  catch(e){
+    if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){try{await signInWithRedirect(auth,new GoogleAuthProvider());return}catch(e2){e=e2}}
+    err=msg(e);render();
+  }
+}
+app.addEventListener("input",e=>{if(e.target.dataset.money!==undefined){const v=e.target.value.replace(/\D/g,"");e.target.value=v?Number(v).toLocaleString("de-DE"):""}});
+app.addEventListener("click",e=>{
+  if(Date.now()-lastDrag<400)return;
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v,p=S.people.find(x=>x.id===view);
+  if(a==="open"&&armed){armed=null;render();return}
+  if(a==="login"){login();return}
+  if(a==="out"){signOut(auth);return}
+  if(a==="create"){run(createGroup);return}
+  if(a==="join"){const c=document.getElementById("jc").value.trim();if(c)run(()=>joinGroup(c));return}
+  if(a==="share"){const url=location.origin+location.pathname+"?kod="+gid;
+    if(navigator.share){navigator.share({title:"Qarz daftari",text:"Umumiy qarz daftariga qoʻshiling",url}).catch(()=>{})}
+    else{navigator.clipboard.writeText(url).then(()=>{b.textContent="Nusxalandi"},()=>{prompt("Havola:",url)})}
+    return}
+  err="";
+  if(a==="open"){view=v}
+  else if(a==="back"){view=null}
+  else if(a==="day"){sel=v}
+  else if(a==="mon"){const[y,m]=sel.split("-").map(Number);const d=new Date(y,m-1+Number(v),1);sel=ymd(d).slice(0,7)===TODAY.slice(0,7)?TODAY:ymd(d)}
+  else if(a==="addp"){const n=document.getElementById("pn").value.trim(),s=val("pa");if(!n)return;
+    const id=String(Date.now());
+    run(()=>setDoc(doc(db,...P(),id),{name:n,log:s?[{amt:s,d:sel,id:rid(),by:who()}]:[],created:Date.now()}));return}
+  else if((a==="give"||a==="take")&&p){const s=val("da");if(!s)return;
+    run(()=>updateDoc(doc(db,...P(),p.id),{log:arrayUnion({amt:a==="give"?s:-s,d:sel,id:rid(),by:who()})}));return}
+  else if(a==="delp"){if(!conf){conf=true;b.style.background="var(--r)";b.style.color="#fff";return}
+    const id=view;view=null;run(()=>deleteDoc(doc(db,...P(),id)))}
+  else if(a==="addx"){const s=val("xa");if(!s)return;
+    const id=String(Date.now()),note=document.getElementById("xn").value.trim();
+    run(()=>setDoc(doc(db,...X(),id),{note,amt:s,d:sel,by:who(),created:Date.now()}));return}
+  else if(a==="delx"){run(()=>deleteDoc(doc(db,...X(),v)));return}
+  render();
+});
+const REV=150;
+app.addEventListener("pointerdown",e=>{const w=e.target.closest(".sw");if(!w)return;drag={w,x:e.clientX,id:w.dataset.pid,on:false,t:0}});
+app.addEventListener("pointermove",e=>{
+  if(!drag)return;const dx=e.clientX-drag.x;
+  if(!drag.on){if(Math.abs(dx)<10)return;drag.on=true;try{drag.w.setPointerCapture(e.pointerId)}catch(_){}}
+  const base=armed===drag.id?-REV:0,t=Math.max(-260,Math.min(0,base+dx)),c=drag.w.querySelector(".swc");
+  drag.t=t;c.style.transition="none";c.style.transform=`translateX(${t}px)`});
+function endDrag(){
+  if(!drag)return;const d=drag;drag=null;if(!d.on)return;
+  lastDrag=Date.now();
+  const c=d.w.querySelector(".swc");c.style.transition="";
+  if(armed===d.id){
+    if(d.t<-REV-45){c.style.transform="translateX(-110%)";armed=null;const id=d.id;setTimeout(()=>run(()=>deleteDoc(doc(db,...P(),id))),220);return}
+    if(d.t>-REV+50){armed=null;render();return}
+    c.style.transform=`translateX(${-REV}px)`;return;
+  }
+  if(d.t<-70){armed=d.id;render()}else c.style.transform="translateX(0)";
+}
+app.addEventListener("pointerup",endDrag);app.addEventListener("pointercancel",endDrag);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;view=null;armed=null;render()});
+
+function enter(id){
+  gid=id;const er=e=>{err=msg(e);render()};
+  unsubs.push(onSnapshot(doc(db,"groups",id),s=>{members=((s.data()||{}).members||[]).length||1;render()},er));
+  unsubs.push(onSnapshot(collection(db,"groups",id,"people"),s=>{S.people=s.docs.map(d=>({log:[],...d.data(),id:d.id}));render()},er));
+  unsubs.push(onSnapshot(collection(db,"groups",id,"expenses"),s=>{S.exp=s.docs.map(d=>({...d.data(),id:d.id}));render()},er));
+}
+async function createGroup(){
+  const id=newCode();
+  await setDoc(doc(db,"groups",id),{members:[user.uid],created:Date.now()});
+  await setDoc(doc(db,"users",user.uid),{gid:id});
+  try{for(const c of ["people","expenses"]){const q=await getDocs(collection(db,"users",user.uid,c));for(const d of q.docs)await setDoc(doc(db,"groups",id,c,d.id),d.data())}}catch(e){}
+  enter(id);
+}
+async function joinGroup(code){
+  await updateDoc(doc(db,"groups",code),{members:arrayUnion(user.uid)});
+  await setDoc(doc(db,"users",user.uid),{gid:code});
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
+  enter(code);
+}
+onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];
+  user=u;ready=true;S={people:[],exp:[]};view=null;gid=null;err="";
+  if(!u){busy=false;render();return}
+  busy=true;render();
+  try{
+    const q=(new URLSearchParams(location.search).get("kod")||"").trim();
+    const me=await getDoc(doc(db,"users",u.uid)),cur=me.exists()?me.data().gid:null;
+    if(q&&q!==cur)await joinGroup(q);else if(cur)enter(cur);
+  }catch(e){err=msg(e)}
+  busy=false;render();
+});
+render();
+</script>
+</body>
+</html>
